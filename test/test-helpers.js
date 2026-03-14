@@ -12,7 +12,9 @@ export async function withTempCwd(fn, prefix) {
 
   try {
     process.chdir(workspace);
-    return await fn(workspace);
+    // Use the canonical cwd path to avoid symlink alias mismatches
+    // on platforms like macOS (/var vs /private/var).
+    return await fn(process.cwd());
   } finally {
     process.chdir(previousCwd);
     rmSync(workspace, { recursive: true, force: true });
