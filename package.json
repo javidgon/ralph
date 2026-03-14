@@ -1,0 +1,26 @@
+{
+  "name": "ralph",
+  "version": "0.1.2",
+  "description": "Ralph Wiggum loop CLI for Codex/Claude agents",
+  "type": "module",
+  "bin": {
+    "ralph": "./bin/ralph.js"
+  },
+  "scripts": {
+    "test": "node --test --test-concurrency=1 test/*.test.js",
+    "test:coverage": "node --test --test-concurrency=1 --experimental-test-coverage --test-coverage-lines=90 --test-coverage-functions=90 --test-coverage-include=src/*.js test/*.test.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "ralph",
+    "codex",
+    "claude",
+    "cli",
+    "loop",
+    "openai",
+    "anthropic"
+  ],
+  "license": "MIT"
+}
